@@ -35,6 +35,17 @@ if rate limited, provide a dedicated, minimally scoped `MISE_GITHUB_TOKEN` rathe
 than reusing the token from `gh auth`. A preflight stops `up` before making
 changes when the remaining API budget is too small for a complete version check.
 
+## Running with the lid closed
+
+The Mac stays awake with the lid closed so T3 Code stays reachable from the phone.
+`sudo pmset -a disablesleep 1` turns system sleep off, on battery too, but leaves
+the screen lit. The `lid-screen-off` LaunchAgent turns the screen off when the lid
+closes, unless an external display is connected. `mise bootstrap` sets up both.
+
+After editing `Library/Application Support/lid-screen-off/main.swift`, run
+`mise run lid-closed`. Shut the Mac down before putting it in a bag. To let it
+sleep again, run `sudo pmset -a disablesleep 0`.
+
 ## Theming
 
 Current custom theme: **Pierre Dark Soft**. When refreshing or replacing a theme, use upstream files as the source of truth instead of hand-editing colors without a source.

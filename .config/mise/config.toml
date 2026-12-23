@@ -59,6 +59,15 @@ environment = { PATH = "/Users/bjt/.local/bin:/Users/bjt/.local/share/mise/shims
 stdout_path = "~/Library/Logs/up-daily.log"
 stderr_path = "~/Library/Logs/up-daily.err.log"
 
+# Turns the built-in screen off while the lid is closed. The bootstrap task
+# compiles it and turns system sleep off, so the Mac keeps working lid-closed.
+[bootstrap.macos.launchd.agents.lid-screen-off]
+program = "~/Library/Application Support/lid-screen-off/lid-screen-off"
+run_at_load = true
+keep_alive = true
+stdout_path = "~/Library/Logs/lid-screen-off.log"
+stderr_path = "~/Library/Logs/lid-screen-off.log"
+
 [dotfiles]
 "~/.zprofile" = {}
 "~/.zshenv" = {}
@@ -78,11 +87,24 @@ stderr_path = "~/Library/Logs/up-daily.err.log"
 "~/Library/Application Support/carapace" = {}
 "~/Library/Application Support/com.mitchellh.ghostty/config" = {}
 "~/Library/Application Support/lazygit/config.yml" = {}
+"~/Library/Application Support/lid-screen-off/main.swift" = {}
 "~/Library/Application Support/nushell/config.nu" = {}
 
 [tasks.bootstrap]
-description = "Generate Nushell integrations and register Docker Compose"
+description = "Generate Nushell integrations, register Docker Compose and set up lid-closed running"
 dir = "~/repos/dotfiles"
 run = """
 nu -c 'source "Library/Application Support/nushell/config.nu"; ensure-docker-compose-plugin; init'
+mise run lid-closed
+"""
+
+[tasks.lid-closed]
+description = "Keep the Mac awake with the lid closed and its screen off"
+run = """
+#!/bin/zsh
+set -e
+cd ~/Library/Application\\ Support/lid-screen-off
+swiftc -O main.swift -o lid-screen-off
+pmset -g | grep -Eq 'SleepDisabled[[:space:]]+1' || sudo pmset -a disablesleep 1
+launchctl kickstart -k gui/$(id -u)/dev.mise.lid-screen-off
 """
