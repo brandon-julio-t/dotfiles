@@ -40,6 +40,12 @@ starship = "latest"
 usage = "latest"
 zoxide = "latest"
 java = "latest"
+"npm:agent-browser" = "latest"
+uv = "0.14.0"
+"pipx:claude-swap" = { version = "latest", extras = "menubar", auto_update = true }
+himalaya = "latest"
+gog = "latest"
+fd = "latest"
 
 [bootstrap.packages]
 "brew:btop" = "latest"
