@@ -6,6 +6,12 @@ Example mappings:
 - `.config/opencode/` → `~/.config/opencode/`
 - `Library/Application Support/` → `~/Library/Application Support/`
 
+## Git
+
+After finishing and checking a change here, commit it to `main` and push without
+asking. This repo is public: read the diff for secrets and private details first.
+Commit only your own changes and leave other uncommitted edits as they are.
+
 ## Bootstrap
 
 This repository uses mise as the primary entry point for tools, system packages,
